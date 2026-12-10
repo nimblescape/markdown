@@ -12,13 +12,16 @@
 // block in the place of the rendering; leaving the field, Ctrl+Enter (Cmd+Enter on macOS) or the button "Show rendering"
 // keeps the text and shows the rendering again, and Escape restores the text and shows the rendering. The editor then
 // parses the block again. A raw block without a rendering, for example the definitions of link references, and a block of
-// HTML show their text, and the field takes the place of the text in the same way.
+// HTML show their text, and the field takes the place of the text in the same way. A block that a generated part holds
+// whole (docs/editor.md, R-EDIT-011), for example the comment of the format of a tool, is read-only: it has no button
+// "Edit source", and a double click opens no field.
 
 import type { Node } from '@tiptap/pm/model';
 import { Plugin } from '@tiptap/pm/state';
 import type { EditorView, NodeView } from '@tiptap/pm/view';
 import type { MarkdownRenderer } from '@nimblescape/markdownrender';
 import { button, element, icon } from '../ui/dom';
+import { generatedPartsOf } from './generated';
 
 /** SourceViewHost is what the views of the blocks with a source need from the editor. */
 export interface SourceViewHost {
@@ -65,7 +68,7 @@ class SourceView implements NodeView {
     this.done.classList.add('nsmd-unit-done');
     this.dom = element('div', { class: `nsmd-unit nsmd-unit-${kind}` }, this.shown, edit, this.done);
     this.dom.addEventListener('dblclick', (event) => {
-      if (!this.field && this.view.editable) {
+      if (!this.field && this.view.editable && !this.generated()) {
         event.preventDefault();
         this.open();
       }
@@ -91,9 +94,15 @@ class SourceView implements NodeView {
     }
   }
 
-  /** open shows the field of the source of the block in the place of its rendering. */
+  /** generated is true when a generated part holds the whole block, whose source is then read-only (R-EDIT-011). */
+  private generated(): boolean {
+    const pos = this.getPos();
+    return pos !== undefined && generatedPartsOf(this.view.state).some((part) => part.from <= pos && pos + this.node.nodeSize <= part.to);
+  }
+
+  /** open shows the field of the source of the block in the place of its rendering; a generated block has none. */
   private open(): void {
-    if (this.field || !this.view.editable) {
+    if (this.field || !this.view.editable || this.generated()) {
       return;
     }
     const original = sourceOf(this.node);

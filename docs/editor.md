@@ -310,7 +310,9 @@ that holds a piece of a part. A double click on a part opens its form. A
 part can hold whole blocks, for example the code block of a listing: the
 cursor then stays in the text before or after it, and Backspace at the start
 of the text after it and Delete at the end of the text before it delete the
-whole part.
+whole part. A block of raw text or HTML that a part holds whole, for example
+the comment of the format of a tool, has no field "Edit source"
+([R-GEN-012](plugins.md#r-gen-012)).
 
 A plugin may mark a generated part as locked, for example an entry of the
 reference list or a generated list, which it writes from other places of

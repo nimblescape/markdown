@@ -675,6 +675,11 @@ to a field with its source in the same place; the two never show at the same tim
   display: none;
 }
 
+/* A block that a generated part holds whole is read-only: it has no button "Edit source" (R-EDIT-011). */
+.nsmd-editor .ProseMirror .nsmd-unit.nsmd-generated-block > .nsmd-unit-edit {
+  display: none;
+}
+
 .nsmd-editor .ProseMirror .nsmd-unit-field {
   display: block;
   box-sizing: border-box;
