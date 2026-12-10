@@ -664,6 +664,45 @@ describe('the generated parts', () => {
     expect(editor.getMarkdown()).toBe('Before\n\nAfter\n');
   });
 
+  it('keep a block of HTML that a locked part holds read-only: no field of its source, no deletion', () => {
+    // The comment at the start is a locked part, as the comment of the format of a tool.
+    const formats: MarkdownPlugin = {
+      name: 'formats',
+      apiVersion: 1,
+      generated: (doc) => {
+        const parts: GeneratedPart[] = [];
+        doc.forEach((node, offset) => {
+          if (node.type.name === 'htmlBlock' && (node.attrs.html as string).startsWith('<!-- tool v1.0.0')) {
+            parts.push({ from: offset, to: offset + node.nodeSize, locked: true });
+          }
+        });
+        return parts;
+      },
+    };
+    const text = '<!-- tool v1.0.0 kind\nKeep this comment as it is.\n-->\n\n# Title\n\n<!-- own -->\n';
+    const editor = open(text, [formats]);
+    const view = viewOf(editor);
+    const units = element.querySelectorAll<HTMLElement>('.nsmd-unit-html');
+    expect(units).toHaveLength(2);
+    const [format, own] = [...units];
+    expect(format.classList.contains('nsmd-generated-block')).toBe(true);
+    expect(own.classList.contains('nsmd-generated-block')).toBe(false);
+    // A double click and the button "Edit source" open no field.
+    format.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    format.querySelector<HTMLButtonElement>('.nsmd-unit-edit')!.click();
+    expect(format.querySelector('textarea')).toBeNull();
+    // The selected block, a selection from it into the heading, and Backspace at the start of the heading delete nothing.
+    const size = view.state.doc.child(0).nodeSize;
+    view.dispatch(view.state.tr.delete(0, size));
+    view.dispatch(view.state.tr.delete(0, size + 3));
+    select(editor, size + 1);
+    expect(key(editor, 'Backspace')).toBe(true);
+    expect(editor.getMarkdown()).toBe(text);
+    // The own comment of the user stays editable.
+    own.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    expect(own.querySelector('textarea')?.value).toBe('<!-- own -->');
+  });
+
   it('come again after refreshPlugins, when the data of the plugin changed', () => {
     let active = false;
     const plugin: MarkdownPlugin = { name: 'switch', apiVersion: 1, generated: (doc) => (active ? [{ from: 1, to: doc.child(0).nodeSize - 1 }] : []) };

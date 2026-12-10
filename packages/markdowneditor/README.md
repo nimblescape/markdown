@@ -16,7 +16,9 @@ read-only mode, a mode that shows the Markdown marks beside the rendered
 text, a form of the front matter with a JSON schema, whose fields the arrow
 keys reach as lines ([R-FM-008](../../docs/editor.md#r-fm-008)), and the values of the
 front matter in the text, with hidden markers and read-only
-([R-FM-007](../../docs/editor.md#r-fm-007)). The front matter code comes
+([R-FM-007](../../docs/editor.md#r-fm-007)). It hides the comments of the
+format of the tools of nimblescape, for example of the course module, and
+keeps them as they are ([R-SRC-004](../../docs/source.md#r-src-004)). The front matter code comes
 from [`@nimblescape/markdowntext`](../markdowntext). With the
 option `source`, the editor is one of several editors of a file: it gives
 each change of the user to the `TextSource` and shows each change from
