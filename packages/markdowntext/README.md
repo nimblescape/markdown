@@ -55,6 +55,11 @@ The front matter at the start of a text, in YAML, TOML or JSON
   paths ([R-FM-007](../../docs/editor.md#r-fm-007)), for the editor and
   for formatters.
 
+`findFormatComments` finds the comments of the format of the tools of
+nimblescape, for example `<!-- nimblescape-course v1.1.0 tutorial spec=… -->`,
+with the name of the tool, the version and the lines of each comment; the
+editors hide these comments ([R-SRC-004](../../docs/source.md#r-src-004)).
+
 The package needs no page, so that the editor, the renderer, the layout and
 the command line use the same code.
 

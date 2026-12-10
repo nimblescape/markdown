@@ -80,6 +80,30 @@ JSON schema ([R-FM-004](editor.md#r-fm-004)), without a view. The form of
 the front matter in the editor, the renderer, the layout and the command
 line use this code of the package `@nimblescape/markdowntext`.
 
+### R-SRC-004
+
+**The comments of the format of the tools.** A tool of nimblescape marks a
+file of its format with a comment of HTML, like a DOCTYPE, for example
+`<!-- nimblescape-course v1.1.0 tutorial spec=… -->` of the course module
+or the comment of the format of Markdown Notes. The first line of such a
+comment starts a line outside a fenced code block with `<!--`, the name of
+the tool after `nimblescape-` and the version of the format as a semantic
+version, for example `v1.0.0`; the comment ends with the first `-->`. The
+function `findFormatComments` of `@nimblescape/markdowntext` finds these
+comments in the lines of a text.
+
+The tool that owns a comment writes it, so the editors hide every comment
+of the format and keep it as it is. In the rendered editor, a top-level
+block of HTML that is a whole comment of the format is a hidden block that
+keeps its text byte for byte; an edit of the user that deletes it, also
+with the text around it, keeps it at its place, after a front matter. A
+change from outside, Undo and Redo, and the writes of the plugins may
+change it. A plugin may show the comment of its own tool in its own way.
+The text editor of Markdown Notes that keeps the format of the file hides
+the same comments
+([R-TEXT-009](https://github.com/nimblescape/markdownnotes-vscode/blob/main/docs/requirements.md#r-text-009)
+of Markdown Notes).
+
 ### R-GEN-006
 
 **The file formats.** The source must keep every part of a file that no
