@@ -28,6 +28,11 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@types/markdown-it'
         update-types: ['version-update:semver-major']
+      # highlight.js stays at the minor version that lowlight needs (lowlight 3.3.0 asks for ~11.11.0): with a newer
+      # minor version, npm installs a second copy of highlight.js for lowlight, and the editor bundles both
+      # (R-EDIT-003). The update waits for a version of lowlight that accepts it.
+      - dependency-name: 'highlight.js'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
       # TypeScript stays at 6.0.3 in every nimblescape repository (R-GEN-007): typescript-eslint supports TypeScript
       # only up to 6.0, and TypeScript 7 has no language service for the plugin of nimblescape TypeScript. A move to
       # another version of TypeScript is one decision for all repositories together.
