@@ -71,7 +71,7 @@
     "highlight.js": "~11.11.1",
     "lowlight": "^3.3.0",
     "markdown-it": "^14.3.3",
-    "prosemirror-markdown": "^1.13.9",
+    "prosemirror-markdown": "^1.14.1",
     "string-width": "^9.0.0"
   },
   "engines": {
